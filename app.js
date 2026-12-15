@@ -24,9 +24,9 @@
   let R = 0;
   function layoutRing() {
     const m = isMobile();
-    const cw = m ? Math.min(118, innerWidth * .3) : clamp(innerWidth * .125, 128, 230);
+    const cw = m ? Math.min(124, innerWidth * .31) : clamp(innerWidth * .15, 140, 270);
     const ch = cw * 1.33;
-    R = m ? Math.min(innerWidth * .62, 300) : clamp(innerWidth * .31, 300, 600);
+    R = m ? Math.min(innerWidth * .62, 300) : clamp(innerWidth * .32, 300, 640);
     ring.style.setProperty('--cw', cw + 'px'); ring.style.setProperty('--ch', ch + 'px');
     cards.forEach((c, i) => {
       c.style.setProperty('--cw', cw + 'px'); c.style.setProperty('--ch', ch + 'px');
