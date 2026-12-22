@@ -87,10 +87,10 @@
     addEventListener('pointerdown', () => vf.classList.add('is-press'));
     addEventListener('pointerup', () => vf.classList.remove('is-press'));
     document.addEventListener('mouseover', e => {
-      const t = e.target.closest('[data-cursor], a, button, .row, .clip, .g');
+      const t = e.target.closest('[data-cursor], .pcard, a, button, .row, .clip, .g');
       if (lensMode) return;
       if (t) {
-        const label = t.dataset.cursor || (t.matches('.row') ? 'Open' : t.matches('.clip') ? 'Play' : t.matches('.g') ? 'View' : '');
+        const label = t.dataset.cursor || (t.matches('.row, .pcard') ? 'Open' : t.matches('.clip') ? 'Play' : t.matches('.g') ? 'View' : '');
         vfLabel.textContent = label; vf.classList.toggle('is-big', !!label || t.matches('a,button'));
       } else vf.classList.remove('is-big');
     });
@@ -167,50 +167,37 @@
   }), { threshold: .6 });
   counters.forEach(c => cio.observe(c));
 
-  /* ---------- WORK LIST ---------- */
+  /* ---------- WORK GRIDS (design / photography) ---------- */
   let lastRowBtn = null;
-  const list = $('#workList'); $('#workCount').textContent = `(${pad(D.projects.length)})`;
+  const PHOTO = ['futurecamp', 'studio', 'outdoor'];
+  const grids = { design: $('#designGrid'), photo: $('#photoGrid') };
+  let nD = 0, nP = 0;
   D.projects.forEach((p, i) => {
-    const cov = p.imgs[p.cover || 0];
-    const li = el('li', 'row rv');
-    li.innerHTML = `<div class="row__bg"></div>
-      <button class="row__btn" aria-label="Open ${p.title}">
-        <span class="row__thumb${cov.a ? ' alpha' : ''}"><img src="${cov.t}" ${ss(cov)} sizes="(max-width:820px) 92vw, 1px" alt="" loading="lazy"${p.pos ? ` style="object-position:${p.pos}"` : ''}></span>
-        <span class="row__num mono">${pad(i + 1)}</span>
-        <span class="row__title">${p.title}${p.tag ? `<span class="row__tag">${p.tag}</span>` : ''}</span>
-        <span class="row__client">${p.client}</span>
-        <span class="row__cat">${p.cat}</span>
-        <span class="row__year mono">${p.year}</span>
-        <span class="row__arrow">→</span>
-        <span class="row__meta-m"><span>${p.client}</span><span class="mono">${p.cat} · ${p.year}</span></span>
-      </button>`;
-    li.querySelector('button').addEventListener('click', e => { lastRowBtn = e.currentTarget; openProject(i); });
-    li.addEventListener('mouseenter', () => peekShow(i));
-    li.addEventListener('mouseleave', peekHide);
-    list.appendChild(li);
+    const isPhoto = PHOTO.includes(p.id);
+    const n = isPhoto ? ++nP : ++nD;
+    const b = el('button', 'pcard rv');
+    b.setAttribute('aria-label', `Open ${p.title}, ${p.cat}`);
+    b.innerHTML = `<span class="tile">
+        <span class="tile__corners" aria-hidden="true"><span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br br_"></span></span>
+        <span class="tile__top mono"><span>${pad(n)}</span><span>${p.cat}</span></span>
+        <span class="tile__title">${p.title}</span>
+        <span class="tile__bottom"><span class="tile__meta mono">${p.client} · ${p.year}</span><span class="tile__arrow" aria-hidden="true">→</span></span>
+        ${p.tag ? `<span class="tile__tag mono">${p.tag}</span>` : ''}
+      </span>`;
+    b.addEventListener('click', () => { lastRowBtn = b; openProject(i); });
+    (isPhoto ? grids.photo : grids.design).appendChild(b);
   });
-  // floating preview
-  const peek = $('#peek'), peekInner = $('#peekInner');
-  let px = mouse.x, py = mouse.y, peekIdx = -1, peekTimer = null, peekOn = false;
-  function peekShow(i) {
-    if (!fine) return;
-    peekIdx = i; peekOn = true; peekInner.innerHTML = '';
-    const P0 = D.projects[i], ci = P0.cover || 0;
-    const imgs = [P0.imgs[ci], ...P0.imgs.filter((_, k) => k !== ci)].slice(0, 4);
-    const els = imgs.map(im => { const m = new Image(); m.src = im.t; m.alt = ''; if (im.a) m.className = 'alpha'; peekInner.appendChild(m); return m; });
-    let k = 0; requestAnimationFrame(() => els[0].classList.add('on'));
-    clearInterval(peekTimer);
-    peekTimer = setInterval(() => { els[k].classList.remove('on'); k = (k + 1) % els.length; els[k].classList.add('on'); }, 850);
-    peek.classList.add('on'); vf.classList.add('is-big'); vfLabel.textContent = 'Open';
+  $('#designCount').textContent = `(${pad(nD)})`;
+  $('#photoCount').textContent = `(${pad(nP)})`;
+
+  /* ---------- SERMON CLIP VIDEO ---------- */
+  const sv = $('#sermonVid'), sbtn = $('#sermonSound');
+  if (sv) {
+    if (!reduce) new IntersectionObserver(([e]) => { if (e.isIntersecting) sv.play().catch(() => {}); else sv.pause(); }, { threshold: .35 }).observe(sv);
+    const setSound = on => { sv.muted = !on; sbtn.setAttribute('aria-pressed', on); sbtn.textContent = on ? 'Sound on · tap to mute' : 'Tap for sound'; };
+    sbtn.addEventListener('click', () => { const on = sv.muted; if (on) { sv.currentTime = sv.currentTime || 0; sv.play().catch(() => {}); } setSound(on); });
+    sv.addEventListener('click', () => { if (sv.paused) sv.play().catch(() => {}); else sv.pause(); });
   }
-  function peekHide() { peekOn = false; clearInterval(peekTimer); peek.classList.remove('on'); }
-  if (fine) (function peekLoop() {
-    if (!peekOn && !peek.classList.contains('on')) { px = mouse.x; py = mouse.y; return requestAnimationFrame(peekLoop); }
-    px = lerp(px, mouse.x, .12); py = lerp(py, mouse.y, .12);
-    const rot = clamp((mouse.x - px) * .05, -10, 10);
-    peek.style.left = px + 'px'; peek.style.top = py + 'px'; peek.style.setProperty('--rot', rot.toFixed(2) + 'deg');
-    requestAnimationFrame(peekLoop);
-  })();
 
   /* ---------- PROJECT OVERLAY ---------- */
   const proj = $('#proj'), projScroll = $('#projScroll');

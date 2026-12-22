@@ -109,11 +109,17 @@
 <!-- WORK INDEX -->
 <section class="work" id="work">
   <div class="section-head">
-    <h2 class="section-title">Selected work <sup class="mono" id="workCount"></sup></h2>
-    <p class="mono section-note"><span class="hov">Hover to preview. Click to open.</span><span class="tap">Tap a project to open it.</span></p>
+    <h2 class="section-title">Selected work</h2>
+    <p class="mono section-note">Click any project to see the full set.</p>
   </div>
-  <ol class="work__list" id="workList"></ol>
-  <div class="peek" id="peek" aria-hidden="true"><div class="peek__inner" id="peekInner"></div></div>
+  <div class="wgroup">
+    <div class="wgroup__head"><h3 class="wgroup__title">Design</h3><span class="mono wgroup__count" id="designCount"></span><p class="mono wgroup__note">Apparel, campaigns, branding &amp; print</p></div>
+    <div class="cards cards--design" id="designGrid"></div>
+  </div>
+  <div class="wgroup">
+    <div class="wgroup__head"><h3 class="wgroup__title">Photography</h3><span class="mono wgroup__count" id="photoCount"></span><p class="mono wgroup__note">Events, studio &amp; on location</p></div>
+    <div class="cards cards--photo" id="photoGrid"></div>
+  </div>
 </section>
 
 <!-- THROUGH THE LENS -->
@@ -142,7 +148,7 @@
     <div class="spot__text">
       <p class="eyebrow mono">( Sermon clips )</p>
       <h3 class="spot__title">Full sermons,<br><span class="accent">cut for the feed.</span></h3>
-      <p class="spot__lead">I take full sermons and messages and edit them into short-form clips: finding the moment worth sharing and pacing it to hold attention in a short-form feed.</p>
+      <p class="spot__lead">I take full sermons and messages and cut them into short-form clips: finding the moment worth sharing, pacing it for the feed and adding bold captions so it lands even on mute.</p>
       <dl class="spot__meta">
         <div><dt class="mono">Speaker</dt><dd>Charles Metcalf</dd></div>
         <div><dt class="mono">For</dt><dd>The Future Leader conference</dd></div>
@@ -150,8 +156,13 @@
       </dl>
       <a class="btn btn--ghost" href="https://www.instagram.com/reel/De2NldvvD1k/" target="_blank" rel="noopener">Watch on Instagram ↗</a>
     </div>
-    <div class="spot__phone">
-      <iframe src="https://www.instagram.com/reel/De2NldvvD1k/embed/" title="Sermon clip of Charles Metcalf for The Future Leader conference" loading="lazy" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture" scrolling="no"></iframe>
+    <div class="spot__media">
+      <div class="spot__frame">
+        <video id="sermonVid" src="video/sermon-clip.mp4" poster="video/sermon-poster.webp" muted loop playsinline preload="metadata" aria-label="Sermon clip of Charles Metcalf"></video>
+        <span class="spot__corners" aria-hidden="true"><span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br br_"></span></span>
+        <span class="spot__rec mono" aria-hidden="true"><span class="rec"></span>1:15 · 9:16</span>
+        <button class="spot__sound mono" id="sermonSound" aria-pressed="false">Tap for sound</button>
+      </div>
     </div>
   </div>
   <div class="film__grid" id="filmGrid"></div>
