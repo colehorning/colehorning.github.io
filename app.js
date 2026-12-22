@@ -181,9 +181,13 @@
         <span class="tile__corners" aria-hidden="true"><span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br br_"></span></span>
         <span class="tile__top mono"><span class="tile__num">${pad(n)}</span><span class="tile__sep">/</span><span>${p.cat}</span></span>
         <span class="tile__title">${p.title}</span>
-        <span class="tile__bottom mono"><span class="tile__meta">${p.client} · ${p.year}</span><span class="tile__cta" aria-hidden="true">View project →</span></span>
+        <span class="tile__bottom mono"><span class="tile__meta">${p.client} · ${p.year}</span><span class="tile__cta" aria-hidden="true">${p.jump ? 'Shop the prints ↓' : 'View project →'}</span></span>
       </span>`;
-    b.addEventListener('click', () => { lastRowBtn = b; openProject(i); });
+    if (p.jump) { b.setAttribute('aria-label', `${p.title}: go to the print shop`); b.dataset.cursor = 'Shop'; }
+    b.addEventListener('click', () => {
+      if (p.jump) { const t = $(p.jump); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
+      lastRowBtn = b; openProject(i);
+    });
     if (fine) {
       let timer = null, imgs = null, k = 0;
       b.addEventListener('mouseenter', () => {
@@ -208,6 +212,14 @@
   $('#photoCount').textContent = `(${pad(nP)})`;
 
   /* ---------- SERMON CLIP VIDEO ---------- */
+  { const pg = $('#printGrid');
+    if (pg && window.PRINTS) window.PRINTS.forEach((p, k) => {
+      const a = el('a', 'print'); a.href = p.u; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', `${p.t} print, buy on Etsy (opens in a new tab)`); a.dataset.cursor = 'Buy';
+      a.innerHTML = `<span class="print__img"><img src="${p.i}" alt="${p.t} Christian wall art print by ColePrints" loading="lazy" decoding="async"><span class="print__buy mono">Buy on Etsy ↗</span></span><span class="print__cap"><span class="print__t">${p.t}</span><span class="print__v mono">${p.v}</span></span>`;
+      pg.appendChild(a);
+    });
+  }
   const sv = $('#sermonVid'), sbtn = $('#sermonSound');
   if (sv) {
     if (!reduce) new IntersectionObserver(([e]) => { if (e.isIntersecting) sv.play().catch(() => {}); else sv.pause(); }, { threshold: .35 }).observe(sv);
@@ -232,6 +244,7 @@
     $('#projTitle').textContent = p.title;
     $('#projMeta').innerHTML = [['For', p.client], ['Role', p.role], ['Year', p.year], ['Note', p.tag]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     $('#projDesc').textContent = p.desc;
+    const shopA = $('#projShop'); if (p.shop) { shopA.href = p.shop; shopA.textContent = (p.shopLabel || 'Shop') + ' ↗'; shopA.hidden = false; } else shopA.hidden = true;
     const gal = $('#projGallery'); $$('.g', gal).forEach(g => gio.unobserve(g)); gal.innerHTML = '';
     p.imgs.filter((_, k) => k !== ci).forEach((im, k) => {
       const b = el('button', 'g' + (im.a ? ' alpha' : ''));
