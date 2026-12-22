@@ -179,10 +179,9 @@
     b.setAttribute('aria-label', `Open ${p.title}, ${p.cat}`);
     b.innerHTML = `<span class="tile">
         <span class="tile__corners" aria-hidden="true"><span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br br_"></span></span>
-        <span class="tile__top mono"><span>${pad(n)}</span><span>${p.cat}</span></span>
+        <span class="tile__top mono"><span class="tile__num">${pad(n)}</span><span class="tile__sep">/</span><span>${p.cat}</span></span>
         <span class="tile__title">${p.title}</span>
-        <span class="tile__bottom"><span class="tile__meta mono">${p.client} · ${p.year}</span><span class="tile__arrow" aria-hidden="true">→</span></span>
-        ${p.tag ? `<span class="tile__tag mono">${p.tag}</span>` : ''}
+        <span class="tile__bottom mono"><span class="tile__meta">${p.client} · ${p.year}</span><span class="tile__cta" aria-hidden="true">View project →</span></span>
       </span>`;
     b.addEventListener('click', () => { lastRowBtn = b; openProject(i); });
     (isPhoto ? grids.photo : grids.design).appendChild(b);
