@@ -298,12 +298,20 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
 .tile__bottom{position:relative;display:grid;justify-items:center;color:var(--stone)}
 .tile__meta,.tile__cta{grid-area:1/1;line-height:1.5;transition:opacity .35s,transform .45s var(--ease)}
 .tile__cta{color:var(--cream);opacity:0;transform:translateY(6px)}
-.pcard:hover .tile,.pcard:focus-visible .tile{background:var(--maroon);border-color:var(--maroon)}
-.pcard:hover .tile::before,.pcard:focus-visible .tile::before{opacity:0}
+.tile__media{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none}
+.tile__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s,transform 2.2s var(--ease)}
+.tile__media img.alpha{object-fit:contain;padding:6% 8%;background:radial-gradient(ellipse at 50% 45%,#8a4f4f 0%,#3a1617 75%)}
+.tile__media img.on{opacity:1;transform:scale(1)}
+.tile__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,11,11,.62) 0%,rgba(14,11,11,.3) 38%,rgba(14,11,11,.3) 62%,rgba(14,11,11,.72) 100%)}
+.tile__title{text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.pcard:hover .tile,.pcard:focus-visible .tile{border-color:var(--rose)}
+.pcard:hover .tile__media,.pcard:focus-visible .tile__media{opacity:1}
+.pcard:hover .tile::before{opacity:0}
 .pcard:hover .tile__corners,.pcard:focus-visible .tile__corners{inset:16px;opacity:1;color:var(--cream)}
 .pcard:hover .tile__top,.pcard:hover .tile__num,.pcard:focus-visible .tile__top,.pcard:focus-visible .tile__num{color:var(--cream)}
 .pcard:hover .tile__meta,.pcard:focus-visible .tile__meta{opacity:0;transform:translateY(-6px)}
 .pcard:hover .tile__cta,.pcard:focus-visible .tile__cta{opacity:1;transform:none}
+.pcard:focus-visible .tile{background:var(--maroon)}
 
 /* ===== about ===== */
 .about{background:var(--cream);color:var(--ink);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,100px);padding:clamp(90px,12vw,170px) var(--pad);align-items:start}

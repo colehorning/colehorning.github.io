@@ -184,6 +184,24 @@
         <span class="tile__bottom mono"><span class="tile__meta">${p.client} · ${p.year}</span><span class="tile__cta" aria-hidden="true">View project →</span></span>
       </span>`;
     b.addEventListener('click', () => { lastRowBtn = b; openProject(i); });
+    if (fine) {
+      let timer = null, imgs = null, k = 0;
+      b.addEventListener('mouseenter', () => {
+        const tile = b.querySelector('.tile');
+        if (!imgs) {
+          const ci = p.cover || 0;
+          const list = [p.imgs[ci], ...p.imgs.filter((_, x) => x !== ci)].slice(0, 4);
+          const media = el('span', 'tile__media'); media.setAttribute('aria-hidden', 'true');
+          imgs = list.map(im => { const m = new Image(); m.src = im.t; m.alt = ''; m.decoding = 'async'; if (im.a) m.className = 'alpha'; media.appendChild(m); return m; });
+          tile.insertBefore(media, tile.firstChild);
+        }
+        k = 0; imgs.forEach(m => m.classList.remove('on'));
+        requestAnimationFrame(() => imgs[0].classList.add('on'));
+        clearInterval(timer);
+        if (imgs.length > 1) timer = setInterval(() => { imgs[k].classList.remove('on'); k = (k + 1) % imgs.length; imgs[k].classList.add('on'); }, 1100);
+      });
+      b.addEventListener('mouseleave', () => { clearInterval(timer); if (imgs) imgs.forEach(m => m.classList.remove('on')); });
+    }
     (isPhoto ? grids.photo : grids.design).appendChild(b);
   });
   $('#designCount').textContent = `(${pad(nD)})`;
