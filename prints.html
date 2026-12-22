@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ColePrints: Christian Wall Art by Cole Horning</title>
+<meta name="description" content="ColePrints: Christian wall art and scripture prints designed by Cole Horning, sold on Etsy.">
+<meta name="theme-color" content="#0e0b0b">
+<meta property="og:title" content="ColePrints: Christian Wall Art by Cole Horning">
+<meta property="og:description" content="Scripture prints designed to lift up the rooms in your home.">
+<meta property="og:image" content="https://colehorning.github.io/og.jpg">
+<meta property="og:url" content="https://colehorning.github.io/prints.html">
+<link rel="canonical" href="https://colehorning.github.io/prints.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://colehorning.github.io/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e0b0b'/%3E%3Cpath d='M8 20V8h12M44 8h12v12M56 44v12H44M20 56H8V44' stroke='%23e3a59c' stroke-width='4' fill='none'/%3E%3Ctext x='32' y='41' font-family='Arial Black,Arial' font-weight='900' font-size='20' fill='%23f1ebe4' text-anchor='middle'%3ECH%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="ppage">
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav__mark" aria-label="Cole Horning, home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 12V2h10M28 2h10v10M38 28v10H28M12 38H2V28" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+    <span>CH</span>
+  </a>
+  <a class="ppage__back mono" href="index.html#work">← Back to portfolio</a>
+</header>
+
+<main>
+<section class="shop" id="shop">
+  <div class="shop__intro">
+    <div class="shop__lead">
+      <p class="eyebrow mono">( ColePrints · Shop )</p>
+      <h1 class="section-title shop__title">Art that<br><span class="accent">points up.</span></h1>
+    </div>
+    <div class="shop__copy">
+      <p>ColePrints is my own line of Christian wall art. I design every print to lift up the rooms in your home: a verse by the front door, a reminder over the desk, something that points back to Jesus every time you walk past it.</p>
+      <p class="shop__stats mono"><span>50+ orders</span><span>Printed &amp; shipped through Etsy</span></p>
+      <div class="shop__btns">
+        <a class="btn" href="https://www.etsy.com/shop/ColePrintss" target="_blank" rel="noopener">Shop on Etsy ↗</a>
+        <a class="btn btn--ghost" href="https://www.instagram.com/coleprintsss/" target="_blank" rel="noopener">@coleprintsss ↗</a>
+      </div>
+    </div>
+  </div>
+  <p class="mono shop__hint">Click any print to buy it on Etsy.</p>
+  <div class="prints" id="printGrid"></div>
+</section>
+</main>
+
+<footer class="ppage__foot mono">
+  <a href="index.html">← Cole Horning, portfolio</a>
+  <span>© 2026 ColePrints · <a href="mailto:colehorning7@gmail.com">colehorning7@gmail.com</a></span>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  var g = document.getElementById('printGrid');
+  (window.PRINTS || []).forEach(function (p) {
+    var a = document.createElement('a');
+    a.className = 'print'; a.href = p.u; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', p.t + ' print, buy on Etsy (opens in a new tab)');
+    a.innerHTML = '<span class="print__img"><img src="' + p.i + '" alt="' + p.t + ' Christian wall art print by ColePrints" loading="lazy" decoding="async"><span class="print__buy mono">Buy on Etsy ↗</span></span><span class="print__cap"><span class="print__t">' + p.t + '</span><span class="print__v mono">' + p.v + '</span></span>';
+    g.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
