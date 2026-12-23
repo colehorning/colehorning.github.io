@@ -296,6 +296,9 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
 .tile__title{position:relative;font-family:var(--display);text-transform:uppercase;font-size:clamp(28px,2.7vw,46px);line-height:.92;letter-spacing:-.005em;color:var(--cream);text-wrap:balance;max-width:100%}
 .cards--design .pcard:nth-child(-n+2) .tile__title{font-size:clamp(40px,4.4vw,76px)}
 .cards--photo .tile__title{font-size:clamp(34px,3.4vw,58px)}
+.cards--photo .pcard:nth-child(-n+2){grid-column:1/-1}
+.cards--photo .pcard:nth-child(-n+2) .tile{aspect-ratio:3/1}
+.cards--photo .pcard:nth-child(-n+2) .tile__title{font-size:clamp(46px,5.4vw,96px)}
 .tile__bottom{position:relative;display:grid;justify-items:center;color:var(--stone)}
 .tile__meta,.tile__cta{grid-area:1/1;line-height:1.5;transition:opacity .35s,transform .45s var(--ease)}
 .tile__cta{color:var(--cream);opacity:0;transform:translateY(6px)}
@@ -547,14 +550,14 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
   .spot__media{width:min(100%,330px)}
   .cards--design{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cards--photo{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cards--photo .pcard:first-child{grid-column:span 2}
-  .cards--photo .pcard:first-child .tile{aspect-ratio:2/1}
+  .cards--photo .pcard:nth-child(-n+2),.cards--photo .pcard:last-child{grid-column:span 2}
+  .cards--photo .pcard:nth-child(-n+2) .tile,.cards--photo .pcard:last-child .tile{aspect-ratio:2/1}
   .tile__title{font-size:clamp(22px,6.4vw,30px)!important}
-  .cards--design .pcard:nth-child(-n+2) .tile,.cards--photo .pcard:first-child .tile{aspect-ratio:2/1;height:auto}
-  .cards--design .pcard:nth-child(-n+2) .tile__title,.cards--photo .pcard:first-child .tile__title{font-size:clamp(30px,9vw,44px)!important}
+  .cards--design .pcard:nth-child(-n+2) .tile,.cards--photo .pcard:nth-child(-n+2) .tile{aspect-ratio:2/1;height:auto}
+  .cards--design .pcard:nth-child(-n+2) .tile__title,.cards--photo .pcard:nth-child(-n+2) .tile__title{font-size:clamp(30px,9vw,44px)!important}
   .tile__top{font-size:9px}
-  .cards--photo .pcard:not(:first-child) .tile__sep,.cards--photo .pcard:not(:first-child) .tile__top span:last-child,.cards--design .pcard:nth-child(n+3) .tile__sep,.cards--design .pcard:nth-child(n+3) .tile__top span:last-child{display:none}
-  .cards--photo .pcard:not(:first-child) .tile__bottom,.cards--design .pcard:nth-child(n+3) .tile__bottom{visibility:hidden}
+  .cards--photo .pcard:nth-child(n+3):not(:last-child) .tile__sep,.cards--photo .pcard:nth-child(n+3):not(:last-child) .tile__top span:last-child,.cards--design .pcard:nth-child(n+3) .tile__sep,.cards--design .pcard:nth-child(n+3) .tile__top span:last-child{display:none}
+  .cards--photo .pcard:nth-child(n+3):not(:last-child) .tile__bottom,.cards--design .pcard:nth-child(n+3) .tile__bottom{visibility:hidden}
   .tile{padding:18px 16px}
   .tile__meta{font-size:9px}
   .wgroup__note{margin-left:0;width:100%}

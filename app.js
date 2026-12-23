@@ -169,7 +169,7 @@
 
   /* ---------- WORK GRIDS (design / photography) ---------- */
   let lastRowBtn = null;
-  const PHOTO = ['futurecamp', 'studio', 'outdoor'];
+  const PHOTO = ['arc', 'firefest', 'futurecamp', 'studio', 'outdoor'];
   const grids = { design: $('#designGrid'), photo: $('#photoGrid') };
   let nD = 0, nP = 0;
   D.projects.forEach((p, i) => {
@@ -239,7 +239,7 @@
     $('#projTitle').textContent = p.title;
     $('#projMeta').innerHTML = [['For', p.client], ['Role', p.role], ['Year', p.year], ['Note', p.tag]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     $('#projDesc').textContent = p.desc;
-    const shopA = $('#projShop'); if (p.shop) { shopA.href = p.shop; shopA.textContent = (p.shopLabel || 'Shop') + ' ↗'; shopA.hidden = false; } else shopA.hidden = true;
+    const shopA = $('#projShop'); const ext = p.shop || p.ig; if (ext) { shopA.href = ext; shopA.textContent = (p.shop ? (p.shopLabel || 'Shop') : (p.igLabel || 'View on Instagram')) + ' ↗'; shopA.hidden = false; } else shopA.hidden = true;
     const gal = $('#projGallery'); $$('.g', gal).forEach(g => gio.unobserve(g)); gal.innerHTML = '';
     p.imgs.filter((_, k) => k !== ci).forEach((im, k) => {
       const b = el('button', 'g' + (im.a ? ' alpha' : ''));
