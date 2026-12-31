@@ -396,13 +396,13 @@
   const fg = $('#filmGrid');
   const IG = 'https://instagram.com/madenew_media';
   D.film.forEach((c, i) => {
-    const playable = c.yt || c.drive;
+    const playable = c.yt || c.drive || c.mp4;
     const b = el('div', 'clip rv' + (c.v ? ' v' : ''));
     b.setAttribute('role', 'button'); b.tabIndex = 0;
     b.setAttribute('aria-label', playable ? `Play ${c.title}` : `${c.title}, watch on Instagram (opens in a new tab)`);
     b.dataset.cursor = playable ? 'Play' : 'Instagram ↗';
     const icon = playable ? '<svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>' : '<svg viewBox="0 0 24 24" class="ext"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="#fff" stroke-width="2"/></svg>';
-    const src = i === 0 && !c.s.startsWith('http') ? c.s : c.t;
+    const src = (i === 0 || c.mp4) && !c.s.startsWith('http') ? c.s : c.t;
     b.innerHTML = `<div class="clip__media">
         <img src="${src}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
         <span class="clip__play">${icon}</span>
@@ -413,6 +413,7 @@
     const go = () => {
       if (!playable) { const a = el('a'); a.href = c.ig || IG; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); return; }
       if (b.classList.contains('playing')) return;
+      if (c.mp4) { const v = el('video'); v.src = c.mp4; v.poster = c.s; v.controls = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.title = c.title; b.querySelector('.clip__media').appendChild(v); b.classList.add('playing'); v.play().catch(() => {}); return; }
       const url = c.yt ? `https://www.youtube-nocookie.com/embed/${c.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1` : `https://drive.google.com/file/d/${c.drive}/preview`;
       const f = el('iframe'); f.src = url; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = c.title;
       b.querySelector('.clip__media').appendChild(f); b.classList.add('playing');

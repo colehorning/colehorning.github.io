@@ -234,9 +234,11 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
 .film__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.6vw,24px);padding:0 var(--pad)}
 .clip{position:relative;grid-column:span 3;text-align:left;display:block;cursor:pointer}
 .film__grid>.clip:nth-child(1){grid-column:span 12}
-.film__grid>.clip:nth-child(2),.film__grid>.clip:nth-child(3){grid-column:span 6}
+.film__grid>.clip:nth-child(2),.film__grid>.clip:nth-child(3),.film__grid>.clip:nth-child(7),.film__grid>.clip:nth-child(8){grid-column:span 6}
+.film__grid>.clip:nth-child(4),.film__grid>.clip:nth-child(5),.film__grid>.clip:nth-child(6){grid-column:span 4}
 .clip__media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
 .film__grid>.clip:nth-child(1) .clip__media{aspect-ratio:21/9}
+.clip__media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:3}
 .clip__media img,.clip__media iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;transition:transform 1.2s var(--ease),filter .6s}
 .clip__media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);opacity:.5;mix-blend-mode:multiply}
 .clip__play{position:absolute;z-index:2;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;border:1px solid rgba(255,255,255,.6);display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(14,11,11,.25);transition:transform .5s var(--ease),background .3s}
@@ -535,8 +537,8 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
   .strip__track{transform:none!important;width:max-content}
   .frame{height:58vh;max-height:520px;scroll-snap-align:center}
   .film__grid{grid-template-columns:1fr 1fr}
-  .film__grid>.clip,.film__grid>.clip:nth-child(2),.film__grid>.clip:nth-child(3){grid-column:span 1}
-  .film__grid>.clip:nth-child(1){grid-column:1/-1}
+  .film__grid>.clip,.film__grid>.clip:nth-child(n){grid-column:span 1}
+  .film__grid>.clip:nth-child(1),.film__grid>.clip:last-child:nth-child(even){grid-column:1/-1}
   .film__grid>.clip:nth-child(1) .clip__media{aspect-ratio:16/10}
   .clip__title{font-size:22px}
   .clip__soon{font-size:9px;padding:4px 7px;left:8px;top:8px}
